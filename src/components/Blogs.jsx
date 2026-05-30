@@ -1,11 +1,13 @@
 
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import img1 from "../assets/images/amr project1.jpg";
 import img2 from "../assets/images/amr project2.jpg";
 import img3 from "../assets/images/ORR.jpg";
 
 const BlogsSection = () => {
+  const navigate = useNavigate();
   const gold = "#d1a32c";
   const navy = "#203370";
 
@@ -74,7 +76,7 @@ const BlogsSection = () => {
                   </p>
 
                   <button
-                    onClick={() => window.location.href = `/blog/${blog.id}`}
+                    onClick={() => navigate(`/blog/${blog.id}`)}
                     className="flex items-center gap-2 text-white px-6 py-3 rounded-xl font-medium shadow-md hover:scale-105 transition"
                     style={{ backgroundColor: navy }}
                   >

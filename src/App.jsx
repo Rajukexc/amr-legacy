@@ -11,9 +11,11 @@ import ChatbotWidget from './components/chatbotwidget.jsx';
 import WhatsappButton from './components/Whatsappbtn.jsx';
 import './index.css';
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 function App() {
   return (
-    <Router>
+    <Router basename={routerBasename}>
       <Header />
       <ScrollToTop />
       <ChatbotWidget /> 

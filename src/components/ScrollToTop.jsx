@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
+import { trackPageView } from "../utils/googleAds.js";
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -12,7 +13,8 @@ export default function ScrollToTop() {
       top: 0,
       behavior: "smooth",
     });
-  }, [location.pathname]);
+    trackPageView(location.pathname + location.search);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     const toggleVisibility = () => {

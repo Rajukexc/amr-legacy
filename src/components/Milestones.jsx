@@ -5,10 +5,10 @@ export default function OdometerMilestones() {
   const [inView, setInView] = useState(false);
 
   const milestones = [
-    { label: "Homes Delivered", value: 250 },
-    { label: "Happy Families", value: 180 },
-    { label: "Acres Developed", value: 45 },
-    { label: "Ongoing Projects", value: 5 },
+    { label: "Homes Delivered", value: 110 },
+    { label: "Happy Families", value: 40 },
+    { label: "Acres Developed", value: 30 },
+    { label: "Ongoing Projects", value: 3 },
   ];
 
   // Intersection Observer (Triggers on Enter + Exit)

@@ -201,7 +201,7 @@
 
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   MapPin,
   Phone,
@@ -218,6 +218,7 @@ import logo from "../assets/images/amr-whitelogo.png";
 import legacyLogo from "../assets/images/legacy white.png";
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -328,7 +329,7 @@ export default function Navbar() {
 
           {/* ENQUIRY BUTTON DESKTOP */}
           <button
-            onClick={() => (window.location.href = "/contact")}
+            onClick={() => navigate("/contact")}
             className="hidden lg:block px-7 py-3 bg-[#d1a32c] text-white rounded-full 
                        font-semibold hover:bg-[#bb8c19] transition"
           >
@@ -359,7 +360,7 @@ export default function Navbar() {
             <button
               onClick={() => {
                 setMenuOpen(false);
-                window.location.href = "/contact";
+                navigate("/contact");
               }}
               className="mt-2 w-full px-7 py-3 bg-[#d1a32c] text-white rounded-full font-semibold hover:bg-[#bb8c19] transition"
             >

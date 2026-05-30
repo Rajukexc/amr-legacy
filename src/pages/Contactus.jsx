@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import video from "../assets/videos/map intro.mp4";
+import { submitToWeb3Forms } from "../utils/web3forms.js";
+import { trackLeadConversion } from "../utils/googleAds.js";
+import FormAlert, { FORM_SUCCESS_MESSAGE } from "../components/FormAlert.jsx";
 
 export default function ContactPage() {
   const [inView, setInView] = useState(false);
@@ -45,7 +48,7 @@ export default function ContactPage() {
     setPopupMessage(message);
     setPopupType(type);
 
-    setTimeout(() => setPopupMessage(""), 3000);
+    setTimeout(() => setPopupMessage(""), 6000);
   };
 
   // ==================================================
@@ -55,19 +58,14 @@ export default function ContactPage() {
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        "https://amrlegacy.in/backend/sendMail.php",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        }
-      );
+      const result = await submitToWeb3Forms({
+        ...formData,
+        subject: formData.subject || "Contact Form - AMR Legacy",
+      });
 
-      const result = await response.json();
-
-      if (result.status === "success") {
-        showPopup("Message sent successfully!", "success");
+      if (result.success) {
+        trackLeadConversion("contact_page");
+        showPopup(FORM_SUCCESS_MESSAGE, "success");
         setFormData({
           name: "",
           email: "",
@@ -96,7 +94,7 @@ export default function ContactPage() {
         </svg>
       ),
       title: "Visit Us",
-      details: ["AMR Legacy", "Gowrelly , Hyderabad ,Telangana", "India - 501505"],
+      details: ["AMR Legacy", "Gowrelly,Hyderabad,Telangana", "India - 501 505."],
       color: "blue",
     },
     {
@@ -131,16 +129,6 @@ export default function ContactPage() {
 
   return (
     <section ref={sectionRef} className="relative w-full bg-gray-100 py-20 md:py-45 overflow-hidden">
-
-      {/* 🔥 POPUP MESSAGE */}
-      {popupMessage && (
-        <div
-          className={`fixed top-6 left-1/2 -translate-x-1/2 px-6 py-4 rounded-xl shadow-xl text-white text-lg font-semibold z-[9999]
-            ${popupType === "success" ? "bg-green-600" : "bg-red-600"}`}
-        >
-          {popupMessage}
-        </div>
-      )}
 
       {/* ==== REST OF YOUR FULL UI BELOW (UNCHANGED) ==== */}
 
@@ -216,8 +204,10 @@ export default function ContactPage() {
           {/* Contact Form */}
           <div className={`lg:col-span-3 transition-all duration-1000 delay-400 ${inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}>
             <div className="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-3xl p-8 md:p-10 shadow-xl">
+              <FormAlert type={popupType} message={popupMessage} />
+
               <h3 className="text-3xl md:text-4xl font-bold text-[#203370] mb-3" style={{ fontFamily: '"Outfit", sans-serif' }}>
-                Send Us a Message
+                Send Enquiry
               </h3>
 
               <p className="text-gray-600 mb-8" style={{ fontFamily: '"Inter", sans-serif' }}>

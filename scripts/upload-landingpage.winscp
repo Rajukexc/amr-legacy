@@ -1,0 +1,7 @@
+option batch on
+option confirm off
+open sftp://amrlegacy9@ftp.amrlegacy.in/ -hostkey=*
+cd /home/amrlegacy9/public_html/landingpage
+lcd E:\git\amr-legacy-app\dist
+synchronize remote -delete
+exit

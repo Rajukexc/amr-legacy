@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import { X, MessageCircle } from "lucide-react";
+import { submitToWeb3Forms } from "../utils/web3forms.js";
+import { trackLeadConversion } from "../utils/googleAds.js";
+import FormAlert, { FORM_SUCCESS_MESSAGE } from "./FormAlert.jsx";
 
 export default function ChatbotWidget() {
   const [open, setOpen] = useState(true);
@@ -28,27 +31,30 @@ export default function ChatbotWidget() {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  // 🚀 Send data to PHP
   const handleSubmit = async () => {
     setSuccessMsg("");
     setErrorMsg("");
 
+    const payload = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      subject: form.subject || "AMR Legacy Enquiry",
+      message:
+        activeForm === "site" && form.date
+          ? `Preferred visit date: ${form.date}`
+          : form.message,
+    };
+
     try {
-      const res = await fetch(
-        "https://amrlegacy.in/backend/sendMail.php",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        }
-      );
+      const result = await submitToWeb3Forms(payload);
 
-      const result = await res.json();
+      if (result.success) {
+        trackLeadConversion(
+          activeForm === "site" ? "chatbot_site_visit" : "chatbot_enquiry"
+        );
+        setSuccessMsg(FORM_SUCCESS_MESSAGE);
 
-      if (result.status === "success") {
-        setSuccessMsg("Message sent successfully!");
-
-        // Reset form
         setForm({
           name: "",
           phone: "",
@@ -117,17 +123,8 @@ export default function ChatbotWidget() {
 
           <div className="p-4 max-h-[50vh] overflow-y-auto">
 
-            {/* ⭐ SUCCESS / ERROR MESSAGE */}
-            {successMsg && (
-              <p className="bg-green-100 text-green-700 p-2 rounded mb-3 text-sm">
-                {successMsg}
-              </p>
-            )}
-            {errorMsg && (
-              <p className="bg-red-100 text-red-700 p-2 rounded mb-3 text-sm">
-                {errorMsg}
-              </p>
-            )}
+            <FormAlert type="success" message={successMsg} className="mb-3 text-left md:text-center" />
+            <FormAlert type="error" message={errorMsg} className="mb-3 text-left md:text-center" />
 
             {/* BUTTONS */}
             {!activeForm && (

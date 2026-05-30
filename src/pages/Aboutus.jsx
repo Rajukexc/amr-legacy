@@ -1,29 +1,18 @@
-import Header from '../components/header.jsx';
-import Aboutus from '../components/Abouthero.jsx';
-import WhyChooseUs from '../components/Whychooseus.jsx';
-import Ourvision from '../components/Ourvision.jsx';
-import CoreValues from '../components/Corevalues.jsx';
-import Testimonials from '../components/Testimonials.jsx';
-import Milestones from '../components/Milestones.jsx';
-import Footer from '../components/Footer.jsx';
-import '../index.css';
+import React from "react";
+import AboutHero from "../components/Abouthero.jsx";
+import VisionMission from "../components/Ourvision.jsx";
+import WhyChooseUs from "../components/Whychooseus.jsx";
+import OdometerMilestones from "../components/Milestones.jsx";
+import GoldenTree from "../components/goldentree.jsx";
 
-export default function Aboutuspage() {
+export default function Aboutus() {
   return (
     <>
-      <div>
-        <Aboutus />
-
-        <WhyChooseUs />
-
-        <Ourvision />
-
-        <CoreValues />
-
-        <Testimonials />
-
-        <Milestones />
-      </div>
+      <AboutHero />
+      <VisionMission />
+      <WhyChooseUs />
+      <OdometerMilestones />
+      <GoldenTree />
     </>
   );
 }
