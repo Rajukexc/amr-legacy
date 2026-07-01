@@ -1,5 +1,5 @@
 import React from "react";
-import img1 from "../images/amr project1.jpg";
+import img1 from "../images/villaBanner.jpg";
 import img2 from "../images/amr project2.jpg";
 import img3 from "../images/ORR.jpg";
 

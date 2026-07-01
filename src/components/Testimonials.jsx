@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import img1 from "../assets/images/amr project1.jpg";
+import img1 from "../assets/images/villaBanner.jpg";
 import img2 from "../assets/images/amr project2.jpg";
 import img3 from "../assets/images/amr hero2.jpg";
 import img4 from "../assets/images/amr hero3.jpg";
