@@ -324,6 +324,7 @@ export default function Navbar() {
             <li className="hover:text-[#d1a32c]"><Link to="/">Home</Link></li>
             <li className="hover:text-[#d1a32c]"><Link to="/about">About Us</Link></li>
             <li className="hover:text-[#d1a32c]"><Link to="/blogs">Blogs</Link></li>
+            <li className="hover:text-[#d1a32c]"><Link to="/gallery">Gallery</Link></li>
             <li className="hover:text-[#d1a32c]"><Link to="/contact">Contact Us</Link></li>
           </ul>
 
@@ -355,6 +356,7 @@ export default function Navbar() {
             <li><Link to="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
             <li><Link to="/about" onClick={() => setMenuOpen(false)}>About Us</Link></li>
             <li><Link to="/blogs" onClick={() => setMenuOpen(false)}>Blogs</Link></li>
+            <li><Link to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</Link></li>
             <li><Link to="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link></li>
 
             <button

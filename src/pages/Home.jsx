@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import ProjectHighlights from "../components/Phighlights.jsx";
+import ConstructionUpdate from "../components/ConstructionUpdate.jsx";
 import ProjectSpecifications from "../components/Pspecifications.jsx";
 import WhyChooseUs from "../components/Whychooseus.jsx";
 import LocationHighlights from "../components/Lhighlights.jsx";
-import Gallery from "../components/Gallery.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import OdometerMilestones from "../components/Milestones.jsx";
 import GoldenTree from "../components/goldentree.jsx";
@@ -63,10 +63,10 @@ export default function Home() {
       </section>
 
       <ProjectHighlights />
+      <ConstructionUpdate />
       <ProjectSpecifications />
       <WhyChooseUs />
       <LocationHighlights />
-      <Gallery />
       <Testimonials />
       <OdometerMilestones />
       <GoldenTree />
